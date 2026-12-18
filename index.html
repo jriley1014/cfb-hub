@@ -686,7 +686,8 @@ function apAt(w){
  if(ws.length){const lo=Math.min(...ws),k=w===POST?Math.max(...ws):Math.max(...ws.filter(x=>x<=Math.max(w,lo)));ap.filter(r=>r.wk===k).forEach(r=>m[r.team]=r.rank)}}
  _ap[w]={n:RANKS.length,m};return m;
 }
-const gname=n=>String(n||"").replace(/^College Football Playoff\s+/i,"CFP ").replace(/\s+Game$/i,"");
+// "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic" -> "CFP Quarterfinal · Cotton Bowl"
+const gname=n=>String(n||"").replace(/^College Football Playoff\s+/i,"CFP ").replace(/\s+Presented by.*$/i,"").replace(/\s+at the\s+(?:(?:Goodyear|Chick-fil-A|Capital One|Allstate|Vrbo|Rose Bowl Game)\s+)?(.+?)(?:\s+Classic)?$/i," · $1").replace(/\s+Game$/i,"");
 const isCFP=g=>!!g.post&&(/playoff|\bcfp\b/i.test(g.notes||"")||(SEEDS.some(x=>x.team===g.h)&&SEEDS.some(x=>x.team===g.a)));
 const kick=g=>{const m=/(\d{1,2})\/(\d{1,2})(?:\s+(\d{1,2}):(\d{2})\s*([AP]M))?/i.exec(g.date||"");if(!m) return 9e12;let mo=+m[1],y=+SEASON||2000;if(mo<7) y++;let h=m[3]?(+m[3])%12+(/p/i.test(m[5])?12:0):99,mi=m[4]?+m[4]:0;return ((y*100+mo)*100+(+m[2]))*10000+h*100+mi};
 // Bowl season: every conference title game is final and bowl games are on the schedule.
@@ -1125,6 +1126,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=4b8d4419db').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=0d2a15906a').catch(()=>{}))</script>
 </body>
 </html>

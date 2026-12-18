@@ -104,6 +104,28 @@ async function main() {
     state.gamesAt = now; changed = true; log("games", raw.games.length);
   }
 
+  // ---- Playoff games whose teams are not set yet (CFBD lists a game only once both teams are known).
+  // ESPN's scoreboard already has them, with TBD teams, so they come from there, day by day, every 2 hours.
+  if ((mo === 12 || mo === 1) && (FULL || now - (state.cfpAt || 0) >= EVERY.games)) {
+    const start = Math.max(now, Date.UTC(season, 11, 14)), stop = Date.UTC(season + 1, 0, 25), days = [];
+    for (let t = start; t <= stop; t += DAY) days.push(ymdET(t));
+    const found = [];
+    for (let i = 0; i < days.length; i += 6) {
+      await Promise.all(days.slice(i, i + 6).map(async d => {
+        try {
+          const j = await get(`https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=${d}&limit=100`);
+          for (const e of j.events || []) {
+            const c = (e.competitions || [])[0] || {}, note = str(((c.notes || [])[0] || {}).headline);
+            if (!/college football playoff/i.test(note)) continue;
+            const side = k => { const x = (c.competitors || []).find(y => y.homeAway === k); const t = (x && x.team) || {}; return +t.id > 0 ? str(t.location || t.displayName) : "TBD"; };
+            found.push({ id: str(e.id), startDate: e.date, startTimeTBD: c.timeValid === false || /TBD/i.test(str(((e.status || {}).type || {}).shortDetail)), notes: note, homeTeam: side("home"), awayTeam: side("away") });
+          }
+        } catch (err) { log("ESPN playoff " + d + ": " + err.message); }
+      }));
+    }
+    raw.cfp = found; state.cfpAt = now; changed = true; log("playoff games from ESPN", found.length);
+  }
+
   // ---- Live overlay from ESPN while games are on (and once after the CFBD refresh to catch finals)
   if (FULL || liveWindow) {
     for (const d of new Set([ymdET(now - 6 * H), ymdET(now)])) {
@@ -133,6 +155,12 @@ async function main() {
       str(pick(g, "homeTeam", "home_team")), str(pick(g, "homeConference", "home_conference")), str(hp), str(pick(g, "awayTeam", "away_team")), str(pick(g, "awayConference", "away_conference")), str(ap),
       bool(pick(g, "neutralSite", "neutral_site")), bool(pick(g, "conferenceGame", "conference_game")), bool(done), str(pick(g, "notes")), st, clock, Date.parse(start) || 0];
   });
+  // Playoff games ESPN has and CFBD does not yet, shown with TBD teams until CFBD lists them.
+  const have = new Set(games.map(r => r[0]));
+  for (const g of raw.cfp || []) {
+    if (have.has(g.id)) continue;
+    games.push([g.id, str(season), "1", "postseason", kickText(g.startDate, g.startTimeTBD), g.homeTeam, "", "", g.awayTeam, "", "", "TRUE", "FALSE", "FALSE", g.notes, "", "", Date.parse(g.startDate) || 0]);
+  }
   games.sort((a, b) => (a[3] === "regular" ? 0 : 1) - (b[3] === "regular" ? 0 : 1) || +a[2] - +b[2] || a[17] - b[17]);
   games.forEach(r => r.pop());
 
@@ -223,7 +251,7 @@ async function main() {
   const out = { asOf: new Date(now).toISOString(), season, teams, games, ranks, seeds: seeds(games, ranks, teams), lines, weather };
   const same = prev.games && JSON.stringify({ ...out, asOf: 0 }) === JSON.stringify({ ...prev, asOf: 0 });
   await writeFile(DATA + "state.json", JSON.stringify(state, null, 1));
-  await writeFile(DATA + "raw.json", rowsJSON({ games: raw.games || [] }));
+  await writeFile(DATA + "raw.json", rowsJSON({ games: raw.games || [], cfp: raw.cfp || [] }));
   await writeFile(DATA + "espn.json", rowsJSON(espn).replace(/^\{\n/, "{\n"));
   await writeFile(DATA + "venues.json", JSON.stringify(venues));
   if (same) { log("Data unchanged."); return; }
