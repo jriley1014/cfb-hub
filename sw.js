@@ -1,5 +1,5 @@
-// CFB Hub service worker 0d2a15906a
-const KEEP = "cfb-static-0d2a15906a";
+// CFB Hub service worker 42157e2e1d
+const KEEP = "cfb-static-42157e2e1d";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(KEEP).then(c => c.addAll(["./", "index.html", "manifest.webmanifest", "icons/icon-192.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
