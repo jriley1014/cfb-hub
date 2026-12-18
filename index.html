@@ -912,9 +912,13 @@ const DL=(window.claude&&window.claude.use)?Promise.resolve(window.claude.use("d
 $("printGrid").addEventListener("click",async()=>{
  const b=$("printGrid"),m=$("pdfMsg");b.disabled=true;b.textContent="Making PDF…";m.textContent="";
  try{
-  const dl=await DL;if(!dl) throw {code:"unavailable"};
-  await dl.save({filename:`${(SHORT[conf]||conf).replace(/[^A-Za-z0-9]+/g,"-")}-${SEASON}-Schedule-Grid.pdf`,data:await gridPDF()});
-  m.textContent="PDF saved.";
+  const name=`${(SHORT[conf]||conf).replace(/[^A-Za-z0-9]+/g,"-")}-${SEASON}-Schedule-Grid.pdf`,dl=await DL;
+  if(dl){await dl.save({filename:name,data:await gridPDF()});m.textContent="PDF saved.";return}
+  // Outside Claude: the phone's share sheet (Save to Files, Print, AirDrop), else an ordinary download.
+  const file=new File([await gridPDF()],name,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){try{await navigator.share({files:[file],title:name})}catch(e){if(e&&e.name==="AbortError") return;throw e}return}
+  const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+  m.textContent="PDF downloaded.";
  }catch(e){const c=e&&e.code;m.textContent=c==="declined"?"":c==="rate_limited"?"A save prompt is already open.":"Downloads aren't available in this view. Open the hub in Claude to save the PDF."}
  finally{b.disabled=false;b.textContent="Download PDF"}
 });
@@ -1117,6 +1121,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=c83dd88a90').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=07125faa13').catch(()=>{}))</script>
 </body>
 </html>
