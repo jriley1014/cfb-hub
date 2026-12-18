@@ -519,7 +519,7 @@ function oddsTxt(g){const l=LINES[g.id];if(!l) return "";const p=[];
 function wxTxt(g){const w=WX[g.id];if(!w) return "";if(w.indoor) return "Indoors";const p=[];
  if(w.t!=null) p.push(`${w.t}°${w.c?" "+w.c:""}`);else if(w.c) p.push(w.c);
  if(w.rain!=null&&w.rain>=30) p.push(`${w.rain}% rain`);
- if(w.wind!=null&&w.wind>=10) p.push(`Wind ${w.wind} mph`);return p.join(" · ")}
+ if(w.wind!=null&&w.wind>=10) p.push(`${w.wind} mph`);return p.join(" · ")}
 function loadExtras(lineRows,wxRows){LINES=parseLines(lineRows);WX=parseWx(wxRows)}
 function load(teamRows,gameRows,rankRows,seedRows){
  TEAMS=parseTeams(teamRows);GAMES=parseGames(gameRows);RANKS=parseRanks(rankRows);SEEDS=parseSeeds(seedRows);
@@ -1121,6 +1121,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=07125faa13').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=762353b356').catch(()=>{}))</script>
 </body>
 </html>
