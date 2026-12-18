@@ -1051,8 +1051,9 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
   let last="";
   const pull=async()=>{try{const r=await fetch("data/data.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok) throw new Error(r.status);const d=await r.json();
    if(d.asOf!==last){last=d.asOf;loadExtras(d.lines||[],d.weather||[]);load(d.teams||[],d.games||[],d.ranks||[],d.seeds||[]);render()}
-   const live=(d.games||[]).some(g=>g&&g[15]==="in");setStatus(live?"live":"",(live?"Live · ":"Updated · ")+new Date(d.asOf).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))}
-   catch(e){setStatus("warn",GAMES.length?"Offline · showing last scores":"Couldn't load scores")}};
+   // The pill shows only while games are on; the rest of the time there is nothing to report.
+   const live=(d.games||[]).some(g=>g&&g[15]==="in");$("status").hidden=!live;if(live) setStatus("live","Live · "+new Date(d.asOf).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))}
+   catch(e){$("status").hidden=false;setStatus("warn",GAMES.length?"Offline · showing last scores":"Couldn't load scores")}};
   pull();setInterval(()=>{if(!document.hidden) pull()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden) pull()});
   return;
  }
@@ -1100,6 +1101,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=1e3571902e').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=b55ff12991').catch(()=>{}))</script>
 </body>
 </html>
