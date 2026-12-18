@@ -34,6 +34,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -50,7 +52,8 @@ jobs:
           git add data
           if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -m "Update scores $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase --autostash
+          # If another run saved data meanwhile, this run's newer data wins.
+          git pull --rebase -X theirs --autostash
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Package the site
