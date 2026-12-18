@@ -1,10 +1,11 @@
-// CFB Hub service worker 762353b356
-const KEEP = "cfb-static-762353b356";
+// CFB Hub service worker 4b8d4419db
+const KEEP = "cfb-static-4b8d4419db";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(KEEP).then(c => c.addAll(["./", "index.html", "manifest.webmanifest", "icons/icon-192.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== KEEP).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url);
   if (e.request.method !== "GET") return;
+  if (u.hostname === "raw.githubusercontent.com") return;
   const fresh = u.origin === location.origin && (u.pathname.endsWith("/") || u.pathname.endsWith(".html") || u.pathname.includes("/data/"));
   if (fresh) {
     e.respondWith(fetch(e.request, { cache: "no-cache" }).then(r => { if (r.ok && !u.pathname.includes("/data/")) { const c = r.clone(); caches.open(KEEP).then(k => k.put(e.request, c)); } return r; }).catch(() => caches.match(e.request, { ignoreSearch: true })));

@@ -1,4 +1,4 @@
-// CFB Hub data job. Runs in GitHub Actions every 5 minutes and rewrites data/data.json.
+// CFB Hub data job. GitHub Actions runs it about every 5 minutes, and once a minute while games are on; it rewrites data/data.json.
 //
 // Sources (each on its own clock, so the CFBD free tier is never exceeded):
 //   CollegeFootballData (key in the CFBD_API_KEY secret): games every 2 hours, rankings every 12,
@@ -10,7 +10,7 @@
 // Run by hand:  CFBD_API_KEY=... node scripts/update.mjs [--full]
 // --full refreshes every source now. FIXTURES=dir reads saved replies instead of the network (for tests).
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import { existsSync } from "node:fs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -78,6 +78,8 @@ async function main() {
   const kicks = (raw.games || []).map(g => ({ id: str(g.id), t: Date.parse(pick(g, "startDate", "start_date")) || 0, done: !!g.completed }));
   // Games on now: kicked off in the last 5 hours, or kicking off in the next 20 minutes, and not final.
   const liveWindow = kicks.some(k => !k.done && !(espn[k.id] && espn[k.id].done) && k.t && k.t - 20 * 6e4 <= now && now <= k.t + 5 * H);
+  // Tells the workflow to keep looping once a minute while games are on.
+  if (process.env.LIVE_FLAG) { if (liveWindow) await writeFile(process.env.LIVE_FLAG, "1"); else await rm(process.env.LIVE_FLAG, { force: true }); }
   if (!FULL && !inSeason && prev.games) { log("Off season: nothing to do."); return; }
   if (!FULL && prev.games && !liveWindow && (hr < 10 && hr >= 2)) { log("Overnight with no games on: nothing to do."); return; }
   let changed = false;

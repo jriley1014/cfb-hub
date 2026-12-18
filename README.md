@@ -5,7 +5,7 @@ Live college football scores, standings, rankings, bowls and the playoff bracket
 ## How it works
 
 - `index.html` is the whole site. It reads `data/data.json` every minute while it is open.
-- `.github/workflows/update.yml` runs every 5 minutes. It runs `scripts/update.mjs`, commits `data/` when something changed, and republishes the site to GitHub Pages.
+- `.github/workflows/scores.yml` runs `scripts/update.mjs` about every 5 minutes, and once a minute while games are on, committing `data/` when something changed. The site reads `data/data.json` straight from the repo. `.github/workflows/deploy.yml` republishes GitHub Pages when code or logos change.
 - `scripts/update.mjs` decides what is due on each run:
   - CollegeFootballData: games every 2 hours, rankings every 12, odds every 8, teams and stadiums weekly (about 500 requests a month, inside the free tier).
   - ESPN's public scoreboard: live scores, quarter and clock on every run while games are on.

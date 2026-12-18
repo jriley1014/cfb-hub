@@ -1,0 +1,41 @@
+name: Deploy site
+
+# Republishes GitHub Pages when the site's code, logos or icons change.
+# Scores do not need this: the site reads data/data.json straight from the repo.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["data/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Package the site
+        run: |
+          mkdir -p _site
+          cp -r index.html sw.js manifest.webmanifest icons logos conflogos data _site/
+          [ -f CNAME ] && cp CNAME _site/ || true
+          rm -f _site/data/raw.json _site/data/state.json _site/data/espn.json _site/data/venues.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

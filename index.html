@@ -1048,6 +1048,7 @@ $("rkWeeks").addEventListener("click",e=>{const b=e.target.closest("button");if(
 $("picker").addEventListener("click",e=>{const b=e.target.closest("button");if(!b) return;teamSel=b.dataset.t;renderTeams();if(window.__lastTeam!==teamSel){window.__lastTeam=teamSel;teamIntro()}});
 
 const GH=true;
+const GH_DATA="https://raw.githubusercontent.com/jriley1014/cfb-hub/main/data/data.json";
 let SNAP=null;
 function useSnapshot(text,kind,btn){
  if(SNAP){loadExtras(SNAP.lines,SNAP.weather);load(SNAP.teams,SNAP.games,SNAP.ranks,SNAP.seeds);render()}
@@ -1062,7 +1063,10 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
  if(GH){
   // The hosted site: one data file, rebuilt by the GitHub Action, read every minute while the page is in view.
   let last="";
-  const pull=async()=>{try{const r=await fetch("data/data.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok) throw new Error(r.status);const d=await r.json();
+  const pull=async()=>{try{// Straight from the repo, so new scores show without waiting for a site deploy; the site's own copy is the fallback.
+   let r=null;if(GH_DATA){try{r=await fetch(GH_DATA+"?ts="+Date.now(),{cache:"no-store"});if(!r.ok) r=null}catch(e){r=null}}
+   if(!r){r=await fetch("data/data.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok) throw new Error(r.status)}
+   const d=await r.json();
    if(d.asOf!==last){last=d.asOf;loadExtras(d.lines||[],d.weather||[]);load(d.teams||[],d.games||[],d.ranks||[],d.seeds||[]);render()}
    // The pill shows only while games are on; the rest of the time there is nothing to report.
    const live=(d.games||[]).some(g=>g&&g[15]==="in");$("status").hidden=!live;if(live) setStatus("live","Live · "+new Date(d.asOf).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))}
@@ -1121,6 +1125,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=762353b356').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=4b8d4419db').catch(()=>{}))</script>
 </body>
 </html>

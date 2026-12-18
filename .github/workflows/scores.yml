@@ -1,0 +1,57 @@
+name: Update scores
+
+# Scores: the job fetches what is due (see scripts/update.mjs) and saves data/ to the repo.
+# While games are on it keeps going, once a minute, for up to 55 minutes; the next scheduled
+# run picks up from there. GitHub starts scheduled runs late when it is busy, which is why
+# the loop does the minute-by-minute work rather than the schedule.
+# The site reads data/data.json straight from the repo, so saving it is enough.
+# The site itself is republished by deploy.yml when code or logos change.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Refresh every source now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-scores
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch and save scores (loops while games are on)
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          FULL: ${{ inputs.full }}
+          LIVE_FLAG: ${{ runner.temp }}/live
+        run: |
+          git config user.name "cfb-hub-bot"
+          git config user.email "cfb-hub-bot@users.noreply.github.com"
+          end=$((SECONDS + 55 * 60))
+          while :; do
+            node scripts/update.mjs || echo "Update failed; will try again."
+            git add data
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Update scores $(date -u +%Y-%m-%dT%H:%MZ)"
+              git pull -q --rebase -X theirs --autostash && git push -q || echo "Push failed; will try again."
+            fi
+            FULL=false
+            [ -f "$LIVE_FLAG" ] || break
+            [ $SECONDS -lt $end ] || break
+            sleep 60
+          done
