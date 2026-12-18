@@ -213,6 +213,7 @@ tr.cut td{border-bottom:2px solid var(--gold)}
 .smr i{font-style:normal;font-weight:500;color:var(--mute)}
 .smr i.hit,.smr .tc i.hit{font-weight:800;color:var(--ink)}
 .smr .tc i{font-style:normal}
+.smr .tc.nm{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .smr .tc .ouh{font-weight:800;color:var(--ink)}
 .sm b{color:var(--ink);font-weight:600}
 .sm .sx{text-align:center;padding-top:2px;font-weight:500}
@@ -775,8 +776,10 @@ function renderScores(){
    }
    const a=`${lk(g.a)}${aT?" "+aT:""}`,h=`${lk(g.h)}${hT?" "+hT:""}`;
    const mid=[sp===0?"Pick'em":"",ouT].filter(Boolean).join(" · ");
-   const nt=(g.post||g.ccg)?gname(g.notes):g.neutral?(g.notes||"Neutral site"):"",w=wxTxt(g),r2=[nt,w].filter(Boolean).map(esc).join(" · ");
-   return `<div class="smr"><b class="tl">${a}</b><span class="tc">${mid}</span><b class="tr">${h}</b></div>${r2?`<div class="sx">${r2}</div>`:""}`})()}</div></div>`};
+   const nt=(g.post||g.ccg)?gname(g.notes):g.neutral?(g.notes||"Neutral site"):"",w=wxTxt(g);
+   // No odds yet (playoff games still TBD, for one): the game's name moves up into the middle of the first line.
+   const up1=!mid&&nt,r2=[up1?"":nt,w].filter(Boolean).map(esc).join(" · ");
+   return `<div class="smr"><b class="tl">${a}</b><span class="tc${up1?" nm":""}">${up1?esc(nt):mid}</span><b class="tr">${h}</b></div>${r2?`<div class="sx">${r2}</div>`:""}`})()}</div></div>`};
  // Bowl season spans weeks: put games still to come first, then results (newest first).
  if(weekSel===POST&&gs.some(g=>g.played)&&gs.some(g=>!g.played)){
   const up=gs.filter(g=>!g.played),fin=gs.filter(g=>g.played).sort((a,b)=>kick(b)-kick(a));
@@ -1134,6 +1137,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=9da0052897').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=a59770487a').catch(()=>{}))</script>
 </body>
 </html>
