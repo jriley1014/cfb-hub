@@ -66,6 +66,12 @@ h1{font-size:clamp(34px,5vw,48px);line-height:1.02;margin:0;font-weight:800}
 .confs button.cfpt .cl{background:#101010;overflow:hidden}
 .confs button.cfpt .cl img{width:100%;height:100%;object-fit:cover;display:block}
 .confs button.cfpt{opacity:1}
+.brk{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px 0 8px;border-radius:12px;background:#101010;border:1.5px solid #c9a23a;color:#f3d58a;font:700 15px/1 Barlow,sans-serif;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.brk img{width:34px;height:34px;border-radius:7px}
+.brk span{flex:1}
+.brk i{font-style:normal;font-size:24px;line-height:1;color:#c9a23a}
+.brk:active{opacity:.7}
+.brk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .confs button[data-s=p4] .cl.xt,.cbtn .cl.xt.p4{background:#1d2b4f;color:#fff}
 @media(max-width:600px){.confs button .cl{width:60px;height:40px;border-radius:10px}}
 @media(min-width:601px){.confs{gap:8px}.confs button{flex:1 1 0;min-width:54px;max-width:72px}.confs button .cl{width:100%;height:auto;aspect-ratio:3/2}.confs button .cl.xt{font-size:clamp(11px,1.4vw,17px)}}
@@ -634,9 +640,9 @@ function renderConfs(){
  const cb=c=>`<button type="button" class="${isOn(c)?"on":""}" data-c="${esc(c)}" aria-pressed="${isOn(c)}" aria-label="${esc(SHORT[c]||c)}" title="${esc(SHORT[c]||c)}">${cl(c)}</button>`;
  const P4=["ACC","Big 12","Big Ten","SEC"],p4=CONFS.filter(c=>P4.includes(c)),ind=CONFS.filter(c=>c==="FBS Independents"),g5=CONFS.filter(c=>!P4.includes(c)&&c!=="FBS Independents");
  const grp=(lab,html)=>html?`<div class="cg"><span class="cgl">${lab}</span>${html}</div>`:"";
- $("confs").innerHTML=grp("National",xt("all","All FBS",`<b>ALL</b><b>FBS</b>`)+xt("top25","Top 25",`<b>TOP</b><b>25</b>`)+xt("p4","Power 4",`<b>POWER</b><b>4</b>`)+(onSc&&bowlSeason()?`<button type="button" class="cfpt" data-go="playoff" aria-label="College Football Playoff bracket" title="CFP bracket"><span class="cl"><img src="logos/cfp-tile.webp?v=2" alt=""></span></button>`:""))+grp("Power 4",p4.map(cb).join(""))+grp("Group of 5",g5.map(cb).join(""))+grp("Independent",ind.map(cb).join(""));
- if(onSc&&!matchMedia("(max-width:600px)").matches){const cs=$("confs");const t=cs.querySelector('[data-s="top25"]'),a=cs.querySelector('[data-s="all"]');const first=cs.querySelector('.cg:nth-child(2)');const p=cs.querySelector('[data-s="p4"]'),f=cs.querySelector('[data-go]');if(first){if(f) first.prepend(f);if(p) first.prepend(p);if(t) first.prepend(t);if(a) first.prepend(a);const c1=first.querySelector("[data-c]");c1&&c1.insertAdjacentHTML("beforebegin",'<span class="csep" aria-hidden="true"></span>')}cs.firstElementChild&&!cs.firstElementChild.querySelector("button")&&cs.firstElementChild.remove()}
- const curLab=onSc&&scope==="top25"?["Top 25",`<span class="cl xt"><b>TOP</b><b>25</b></span>`]:onSc&&scope==="p4"?["Power 4",`<span class="cl xt p4"><b>POWER</b><b>4</b></span>`]:onSc&&scope==="all"?["All FBS",`<span class="cl xt allx"><b>ALL</b><b>FBS</b></span>`]:[SHORT[conf]||conf,cl(conf)];
+ $("confs").innerHTML=grp("National",xt("all","All FBS",`<b>ALL</b><b>FBS</b>`)+xt("top25","Top 25",`<b>TOP</b><b>25</b>`)+xt("p4","Power 4",`<b>POWER</b><b>4</b>`)+(onSc&&bowlSeason()?`<button type="button" class="cfpt${scope==="cfp"?" on":""}" data-s="cfp" aria-pressed="${scope==="cfp"}" aria-label="College Football Playoff games" title="CFP games"><span class="cl"><img src="logos/cfp-tile.webp?v=2" alt=""></span></button>`:""))+grp("Power 4",p4.map(cb).join(""))+grp("Group of 5",g5.map(cb).join(""))+grp("Independent",ind.map(cb).join(""));
+ if(onSc&&!matchMedia("(max-width:600px)").matches){const cs=$("confs");const t=cs.querySelector('[data-s="top25"]'),a=cs.querySelector('[data-s="all"]');const first=cs.querySelector('.cg:nth-child(2)');const p=cs.querySelector('[data-s="p4"]'),f=cs.querySelector('[data-s="cfp"]');if(first){if(f) first.prepend(f);if(p) first.prepend(p);if(t) first.prepend(t);if(a) first.prepend(a);const c1=first.querySelector("[data-c]");c1&&c1.insertAdjacentHTML("beforebegin",'<span class="csep" aria-hidden="true"></span>')}cs.firstElementChild&&!cs.firstElementChild.querySelector("button")&&cs.firstElementChild.remove()}
+ const curLab=onSc&&scope==="cfp"?["CFP",`<span class="cl" style="background:#101010;overflow:hidden"><img src="logos/cfp-tile.webp?v=2" alt="" style="width:100%;height:100%;object-fit:cover"></span>`]:onSc&&scope==="top25"?["Top 25",`<span class="cl xt"><b>TOP</b><b>25</b></span>`]:onSc&&scope==="p4"?["Power 4",`<span class="cl xt p4"><b>POWER</b><b>4</b></span>`]:onSc&&scope==="all"?["All FBS",`<span class="cl xt allx"><b>ALL</b><b>FBS</b></span>`]:[SHORT[conf]||conf,cl(conf)];
  const open=$("confs").classList.contains("open");
  $("cbtn").innerHTML=`${curLab[1]}<span>${esc(curLab[0])}</span><i aria-hidden="true">▼</i>`;$("cbtn").classList.toggle("open",open);$("cbtn").setAttribute("aria-expanded",String(open));$("cbtn").setAttribute("aria-label",`Conference: ${curLab[0]}. Change`);
  const wide=["rankings","playoff"].includes(view());
@@ -706,7 +712,7 @@ const gdate=g=>{const w=when(g);return w?w.d+" "+w.t:(g.date||"")};
 const kdate=g=>{const k=kick(g);if(k>=9e12) return null;const ymd=Math.floor(k/1e4),hm=k%1e4,h=Math.floor(hm/100);return new Date(Math.floor(ymd/1e4),Math.floor(ymd/100)%100-1,ymd%100,h>23?12:h,hm%100)};
 const bestRk=g=>{const m=apAt(g.wk);return Math.min(m[g.h]||99,m[g.a]||99)};
 let finOpen=false;
-function scopeGames(){const set=new Set(confTeams(conf));const P4=new Set(["ACC","Big 12","Big Ten","SEC"]),isP4=t=>t==="Notre Dame"||(TEAMS[t]&&P4.has(TEAMS[t].c));return scope==="all"?GAMES:scope==="top25"?GAMES.filter(g=>bestRk(g)<99):scope==="p4"?GAMES.filter(g=>isP4(g.h)||isP4(g.a)):GAMES.filter(g=>set.has(g.h)||set.has(g.a))}
+function scopeGames(){const set=new Set(confTeams(conf));const P4=new Set(["ACC","Big 12","Big Ten","SEC"]),isP4=t=>t==="Notre Dame"||(TEAMS[t]&&P4.has(TEAMS[t].c));return scope==="cfp"?GAMES.filter(isCFP):scope==="all"?GAMES:scope==="top25"?GAMES.filter(g=>bestRk(g)<99):scope==="p4"?GAMES.filter(g=>isP4(g.h)||isP4(g.a)):GAMES.filter(g=>set.has(g.h)||set.has(g.a))}
 $("games").addEventListener("click",e=>{if(e.target.closest("#resTog")){finOpen=!finOpen;renderScores();return}const b=e.target.closest(".sb");if(!b) return;const sp=b.closest(".sp"),o=sp.classList.toggle("open");b.setAttribute("aria-expanded",String(o))});
 $("games").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("sb")){e.preventDefault();e.target.click()}});
 let stripIO=null,stripPending=[];
@@ -782,6 +788,8 @@ function renderScores(){
   if(older.length&&finOpen) h+=older.map((g,i)=>strip(g,recent.length+i)).join("");
   $("games").innerHTML=h+`<div class="gdiv">Upcoming</div>`+up.map((g,i)=>strip(g,recent.length+(finOpen?older.length:0)+i)).join("");
  }else{$("games").innerHTML=gs.map(strip).join("")||`<p class="empty">No games this week.</p>`}
+ // With the CFP filter on, the bracket is one tap away.
+ if(scope==="cfp") $("games").insertAdjacentHTML("afterbegin",`<a class="brk" href="#playoff"><img src="logos/cfp-ball.webp" alt=""><span>View the bracket</span><i aria-hidden="true">›</i></a>`);
  {const i=weeks.indexOf(weekSel);$("wPrev").disabled=i<=0;$("wNext").disabled=i>=weeks.length-1;$("wLab").innerHTML=`${esc(wkName(weekSel))}<i aria-hidden="true">▼</i>`;const o=$("weeks").classList.contains("open");$("wLab").setAttribute("aria-expanded",String(o));window.__wks=weeks}
  revealStrips();
  {const wr=$("weeks"),sel=wr.querySelector(".on");if(sel){const a=sel.getBoundingClientRect(),b=wr.getBoundingClientRect();wr.scrollLeft+=(a.left+a.width/2)-(b.left+b.width/2)}}
@@ -1031,7 +1039,7 @@ function teamIntro(){
 window.addEventListener("hashchange",render);
 $("cbtn").addEventListener("click",()=>{$("confs").classList.toggle("open");renderConfs()});
 const closeConfs=()=>$("confs").classList.remove("open");
-$("confs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b) return;closeConfs();if(b.dataset.go){location.hash="#"+b.dataset.go;window.scrollTo(0,0);return}scopeTouched=true;if(b.dataset.s){scope=b.dataset.s;render();return}conf=b.dataset.c;scope="conf";saveConf();teamSel=null;render()});
+$("confs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b) return;closeConfs();if(b.dataset.go){location.hash="#"+b.dataset.go;window.scrollTo(0,0);return}scopeTouched=true;if(b.dataset.s){scope=b.dataset.s;if(scope==="cfp") weekSel=POST;render();return}conf=b.dataset.c;scope="conf";saveConf();teamSel=null;render()});
 // Team names on score strips open that team's page; Scores keeps its week, filter and scroll for the way back.
 $("games").addEventListener("click",e=>{const a=e.target.closest("a.tlink");if(!a) return;e.preventDefault();e.stopPropagation();
  const t=a.dataset.team;if(!TEAMS[t]) return;
@@ -1126,6 +1134,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=333f67a5bf').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=9da0052897').catch(()=>{}))</script>
 </body>
 </html>
