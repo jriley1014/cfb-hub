@@ -1,0 +1,69 @@
+name: Update and deploy
+
+# Every 5 minutes the job fetches what is due (see scripts/update.mjs), saves the data,
+# and republishes the site when something changed. A push to main republishes too.
+# GitHub may start scheduled runs a few minutes late when it is busy.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  push:
+    branches: [main]
+    paths-ignore: ["data/**"]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Refresh every source now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch scores, rankings, odds and weather
+        run: node scripts/update.mjs
+        env:
+          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+          FULL: ${{ inputs.full }}
+      - name: Save data
+        id: save
+        run: |
+          git config user.name "cfb-hub-bot"
+          git config user.email "cfb-hub-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Update scores $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase --autostash
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Package the site
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
+        run: |
+          mkdir -p _site
+          cp -r index.html sw.js manifest.webmanifest icons logos data _site/
+          [ -f CNAME ] && cp CNAME _site/ || true
+          rm -f _site/data/raw.json _site/data/state.json _site/data/espn.json _site/data/venues.json
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
+        with:
+          path: _site
+      - id: deploy
+        if: steps.save.outputs.changed == 'true' || github.event_name != 'schedule'
+        uses: actions/deploy-pages@v4
