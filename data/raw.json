@@ -952,7 +952,8 @@
 {"id":"401874342","startDate":"2027-01-01T21:00Z","startTimeTBD":false,"notes":"College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl","homeTeam":"Georgia","awayTeam":"TBD"},
 {"id":"401874321","startDate":"2027-01-02T01:00Z","startTimeTBD":false,"notes":"College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential","homeTeam":"Wake Forest","awayTeam":"TBD"},
 {"id":"401874299","startDate":"2026-12-31T00:30Z","startTimeTBD":false,"notes":"College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl","homeTeam":"Utah","awayTeam":"TBD"},
+{"id":"401874301","startDate":"2027-01-16T00:30Z","startTimeTBD":false,"notes":"College Football Playoff Semifinal at the Allstate Sugar Bowl","homeTeam":"TBD","awayTeam":"TBD"},
 {"id":"401874300","startDate":"2027-01-15T00:30Z","startTimeTBD":false,"notes":"College Football Playoff Semifinal at the Capital One Orange Bowl","homeTeam":"TBD","awayTeam":"TBD"},
-{"id":"401874301","startDate":"2027-01-16T00:30Z","startTimeTBD":false,"notes":"College Football Playoff Semifinal at the Allstate Sugar Bowl","homeTeam":"TBD","awayTeam":"TBD"}
+{"id":"401874322","startDate":"2027-01-26T00:30Z","startTimeTBD":false,"notes":"College Football Playoff National Championship Presented by AT&T","homeTeam":"TBD","awayTeam":"TBD"}
 ]
 }
