@@ -377,7 +377,13 @@ nav a svg{display:none}
  #bowlRows.bwin .gx.L .bd{animation:ringL .3s ease-out both;animation-delay:calc(var(--r,0)*50ms + var(--k,0)*28ms + 260ms)}
  #bowlRows.bwin .gx.P .bd{animation:fadeP .28s ease-out both;animation-delay:calc(var(--r,0)*50ms + var(--k,0)*28ms + 80ms)}
 }
-@media (display-mode:standalone){header.field{padding-top:calc(env(safe-area-inset-top) + 14px)}}
+@media (display-mode:standalone){header.field{padding-top:calc(env(safe-area-inset-top) + 14px);background-position-y:100%}}
+@media (display-mode:standalone) and (max-width:600px){header.field{background:url(logos/hdr-m.webp) no-repeat 0 100%/100% auto,linear-gradient(90deg,#281e18 0%,#221d18 14%,#1b1a18 29%,#171717 43%,#191919 57%,#1c1a19 71%,#2b1e1d 86%,#432328 100%)}}
+.ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 6px);z-index:60;width:36px;height:36px;margin-left:-18px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.3);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .15s}
+.ptr i{width:16px;height:16px;border:2.5px solid #a3581a;border-right-color:transparent;border-radius:50%;transition:transform .15s}
+.ptr.go i{transform:rotate(180deg)}
+.ptr.spin i{animation:ptrs .7s linear infinite}
+@keyframes ptrs{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -1054,6 +1060,13 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
    // The pill shows only while games are on; the rest of the time there is nothing to report.
    const live=(d.games||[]).some(g=>g&&g[15]==="in");$("status").hidden=!live;if(live) setStatus("live","Live · "+new Date(d.asOf).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))}
    catch(e){$("status").hidden=false;setStatus("warn",GAMES.length?"Offline · showing last scores":"Couldn't load scores")}};
+  // Installed as a home-screen app there is no reload button: pull down from the top to reload.
+  if(matchMedia("(display-mode: standalone)").matches||navigator.standalone){
+   let y0=null,dy=0;const ind=document.createElement("div");ind.className="ptr";ind.setAttribute("aria-hidden","true");ind.innerHTML="<i></i>";document.body.appendChild(ind);
+   addEventListener("touchstart",e=>{y0=window.scrollY<=0&&e.touches.length===1?e.touches[0].clientY:null;dy=0},{passive:true});
+   addEventListener("touchmove",e=>{if(y0==null) return;dy=Math.max(0,e.touches[0].clientY-y0);ind.style.transform=`translateY(${Math.min(dy,120)*.5}px)`;ind.style.opacity=Math.min(dy/80,1);ind.classList.toggle("go",dy>80)},{passive:true});
+   addEventListener("touchend",()=>{if(y0==null) return;y0=null;if(dy>80){ind.classList.add("spin");location.reload()}else{ind.style.transform="";ind.style.opacity=0}},{passive:true});
+  }
   pull();setInterval(()=>{if(!document.hidden) pull()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden) pull()});
   return;
  }
@@ -1101,6 +1114,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=b55ff12991').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=507d051463').catch(()=>{}))</script>
 </body>
 </html>
