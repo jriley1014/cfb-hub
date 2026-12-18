@@ -1,5 +1,5 @@
 {
-"asOf":"2026-12-18T18:07:49.414Z",
+"asOf":"2026-12-18T18:08:51.546Z",
 "season":2026,
 "teams":[
 ["Boston College","BC","Eagles","ACC","#8c2232","#dbcca6","https://cdn.collegefootballdata.com/logos/500/103.png"],
@@ -1047,7 +1047,7 @@
 ["401874403","2026","1","postseason","Tue 12/15 5:30 PM","Tulsa","American Athletic","29","Kennesaw State","Conference USA","23","TRUE","FALSE","TRUE","IS4S Salute to Veterans Bowl","",""],
 ["401874404","2026","1","postseason","Tue 12/15 9:00 PM","North Texas","American Athletic","44","Buffalo","Mid-American","35","TRUE","FALSE","TRUE","Frisco Football Classic","",""],
 ["401932016","2026","1","postseason","Wed 12/16 7:30 PM","Fresno State","Pac-12","38","South Alabama","Sun Belt","7","TRUE","FALSE","TRUE","TransPerfect San Juan Bowl","",""],
-["401874405","2026","1","postseason","Fri 12/18 11:00 AM","Florida Atlantic","American Athletic","0","UConn","FBS Independents","28","FALSE","FALSE","FALSE","CURE Auto Insurance Boca Raton Bowl","in","15:00 - 3rd"],
+["401874405","2026","1","postseason","Fri 12/18 11:00 AM","Florida Atlantic","American Athletic","0","UConn","FBS Independents","28","FALSE","FALSE","FALSE","CURE Auto Insurance Boca Raton Bowl","in","14:54 - 3rd"],
 ["401874406","2026","1","postseason","Fri 12/18 2:30 PM","Alabama","SEC","","Cincinnati","Big 12","","TRUE","FALSE","FALSE","Union Home Mortgage Gasparilla Bowl","pre",""],
 ["401874295","2026","1","postseason","Fri 12/18 8:00 PM","BYU","Big 12","","Indiana","Big Ten","","FALSE","FALSE","FALSE","College Football Playoff First Round Game","pre",""],
 ["401874296","2026","1","postseason","Sat 12/19 12:00 PM","Tennessee","SEC","","Iowa","Big Ten","","FALSE","FALSE","FALSE","College Football Playoff First Round Game","",""],
@@ -1076,14 +1076,20 @@
 ["401874426","2026","1","postseason","Tue 12/29 9:00 PM","Oregon","Big Ten","","Houston","Big 12","","TRUE","FALSE","FALSE","Valero Alamo Bowl","",""],
 ["401874427","2026","1","postseason","Wed 12/30 11:30 AM","Auburn","SEC","","Louisville","ACC","","TRUE","FALSE","FALSE","TaxSlayer Gator Bowl","",""],
 ["401874428","2026","1","postseason","Wed 12/30 3:00 PM","Kentucky","SEC","","Penn State","Big Ten","","TRUE","FALSE","FALSE","Liberty Mutual Music City Bowl","",""],
+["401874299","2026","1","postseason","Wed 12/30 7:30 PM","Utah","","","TBD","","","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl","",""],
 ["401874429","2026","1","postseason","Thu 12/31 12:00 PM","Nebraska","Big Ten","","Florida","SEC","","TRUE","FALSE","FALSE","ReliaQuest Bowl","",""],
 ["401874396","2026","1","postseason","Thu 12/31 2:00 PM","UCLA","Big Ten","","SMU","ACC","","TRUE","FALSE","FALSE","Old El Paso Sun Bowl","",""],
 ["401874430","2026","1","postseason","Thu 12/31 3:45 PM","Ole Miss","SEC","","USC","Big Ten","","TRUE","FALSE","FALSE","Las Vegas Bowl","",""],
 ["401874431","2026","1","postseason","Thu 12/31 7:30 PM","Missouri","SEC","","Baylor","Big 12","","TRUE","FALSE","FALSE","Kinder's Texas Bowl","",""],
+["401874320","2026","1","postseason","Fri 1/1 12:00 PM","Notre Dame","","","TBD","","","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic","",""],
+["401874342","2026","1","postseason","Fri 1/1 4:00 PM","Georgia","","","TBD","","","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl","",""],
+["401874321","2026","1","postseason","Fri 1/1 8:00 PM","Wake Forest","","","TBD","","","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential","",""],
 ["401874432","2026","1","postseason","Sat 1/2 12:00 PM","Wisconsin","Big Ten","","Oklahoma","SEC","","TRUE","FALSE","FALSE","Ethos Citrus Bowl","",""],
 ["401874433","2026","1","postseason","Sat 1/2 3:30 PM","Louisiana Tech","Sun Belt","","Memphis","American Athletic","","TRUE","FALSE","FALSE","SERVPRO First Responder Bowl","",""],
 ["401923399","2026","1","postseason","Sat 1/2 4:30 PM","North Dakota State","Mountain West","","Ohio","Mid-American","","TRUE","FALSE","FALSE","Snoop Dogg Arizona Bowl","",""],
-["401874395","2026","1","postseason","Sat 1/2 7:30 PM","LSU","SEC","","Iowa State","Big 12","","TRUE","FALSE","FALSE","AutoZone Liberty Bowl","",""]
+["401874395","2026","1","postseason","Sat 1/2 7:30 PM","LSU","SEC","","Iowa State","Big 12","","TRUE","FALSE","FALSE","AutoZone Liberty Bowl","",""],
+["401874300","2026","1","postseason","Thu 1/14 7:30 PM","TBD","","","TBD","","","TRUE","FALSE","FALSE","College Football Playoff Semifinal at the Capital One Orange Bowl","",""],
+["401874301","2026","1","postseason","Fri 1/15 7:30 PM","TBD","","","TBD","","","TRUE","FALSE","FALSE","College Football Playoff Semifinal at the Allstate Sugar Bowl","",""]
 ],
 "ranks":[
 ["2026","regular","1","AFCA Division II Coaches Poll","1","Ferris State","GLIAC","31","775"],

@@ -942,5 +942,17 @@
 {"id":401874433,"season":2026,"week":1,"seasonType":"postseason","startDate":"2027-01-02T20:30:00.000Z","startTimeTBD":false,"homeTeam":"Louisiana Tech","homeConference":"Sun Belt","homePoints":null,"awayTeam":"Memphis","awayConference":"American Athletic","awayPoints":null,"neutralSite":true,"conferenceGame":false,"completed":false,"notes":"SERVPRO First Responder Bowl","venueId":3735},
 {"id":401923399,"season":2026,"week":1,"seasonType":"postseason","startDate":"2027-01-02T21:30:00.000Z","startTimeTBD":false,"homeTeam":"North Dakota State","homeConference":"Mountain West","homePoints":null,"awayTeam":"Ohio","awayConference":"Mid-American","awayPoints":null,"neutralSite":true,"conferenceGame":false,"completed":false,"notes":"Snoop Dogg Arizona Bowl","venueId":3619},
 {"id":401874395,"season":2026,"week":1,"seasonType":"postseason","startDate":"2027-01-03T00:30:00.000Z","startTimeTBD":false,"homeTeam":"LSU","homeConference":"SEC","homePoints":null,"awayTeam":"Iowa State","awayConference":"Big 12","awayPoints":null,"neutralSite":true,"conferenceGame":false,"completed":false,"notes":"AutoZone Liberty Bowl","venueId":3805}
+],
+"cfp":[
+{"id":"401874295","startDate":"2026-12-19T01:00Z","startTimeTBD":false,"notes":"College Football Playoff First Round Game","homeTeam":"BYU","awayTeam":"Indiana"},
+{"id":"401874296","startDate":"2026-12-19T17:00Z","startTimeTBD":false,"notes":"College Football Playoff First Round Game","homeTeam":"Tennessee","awayTeam":"Iowa"},
+{"id":"401874297","startDate":"2026-12-19T20:30Z","startTimeTBD":false,"notes":"College Football Playoff First Round Game","homeTeam":"Texas","awayTeam":"Boise State"},
+{"id":"401874298","startDate":"2026-12-20T00:30Z","startTimeTBD":false,"notes":"College Football Playoff First Round Game","homeTeam":"Miami","awayTeam":"Texas Tech"},
+{"id":"401874320","startDate":"2027-01-01T17:00Z","startTimeTBD":false,"notes":"College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic","homeTeam":"Notre Dame","awayTeam":"TBD"},
+{"id":"401874342","startDate":"2027-01-01T21:00Z","startTimeTBD":false,"notes":"College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl","homeTeam":"Georgia","awayTeam":"TBD"},
+{"id":"401874321","startDate":"2027-01-02T01:00Z","startTimeTBD":false,"notes":"College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential","homeTeam":"Wake Forest","awayTeam":"TBD"},
+{"id":"401874299","startDate":"2026-12-31T00:30Z","startTimeTBD":false,"notes":"College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl","homeTeam":"Utah","awayTeam":"TBD"},
+{"id":"401874300","startDate":"2027-01-15T00:30Z","startTimeTBD":false,"notes":"College Football Playoff Semifinal at the Capital One Orange Bowl","homeTeam":"TBD","awayTeam":"TBD"},
+{"id":"401874301","startDate":"2027-01-16T00:30Z","startTimeTBD":false,"notes":"College Football Playoff Semifinal at the Allstate Sugar Bowl","homeTeam":"TBD","awayTeam":"TBD"}
 ]
 }
