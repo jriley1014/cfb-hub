@@ -597,12 +597,13 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const f1=x=>x.toFixed(1);
 const sgn=x=>`<span class="${x>0?"pos":x<0?"neg":""}">${x>0?"+":""}${x.toFixed(1)}</span>`;
-const logo=(n,lg)=>LOGOMAP[n]?`logos/${LOGOMAP[n][0]}${lg&&TEAMS[n]&&TEAMS[n].c==="SEC"?"-lg":""}.webp`:null;
+const logo=(n,lg)=>LOGOMAP[n]?`logos/${LOGOMAP[n][0]}${lg&&TEAMS[n]&&TEAMS[n].c==="SEC"?"-lg":""}.webp?c=${LOGOMAP[n][1].slice(1)}`:null;
 function inkOn(hex){const h=String(hex||"#888").replace("#","");if(h.length<6) return "#fff";const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (0.299*r+0.587*g+0.114*b)>160?"#111":"#fff"}
 const initials=n=>{const w=String(n).replace(/[()]/g,"").split(/\s+/).filter(Boolean);return (w.length>1?w.map(x=>x[0]).join(""):String(n).slice(0,4)).slice(0,4).toUpperCase()};
 const abbr=n=>TEAMS[n]?TEAMS[n].ab:initials(n);
 const NEUTRAL_TILE=c=>{const h=String(c).replace("#","");const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return Math.max(r,g,b)-Math.min(r,g,b)<12&&r>180};
-const hd=n=>LOGOMAP[n]?`logos/${LOGOMAP[n][0]}-hd.webp`:null;
+// The tile color in the address makes phones fetch a logo again whenever its background changes.
+const hd=n=>LOGOMAP[n]?`logos/${LOGOMAP[n][0]}-hd.webp?c=${LOGOMAP[n][1].slice(1)}`:null;
 const tileOf=n=>LOGOMAP[n]?LOGOMAP[n][1]:colOf(n);
 const colOf=n=>LOGOMAP[n]&&!NEUTRAL_TILE(LOGOMAP[n][1])?LOGOMAP[n][1]:TEAMS[n]?TEAMS[n].col:"#8a948e";
 function bd(n,cls,lg){
@@ -1114,6 +1115,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=7358f323f9').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=2797a3576b').catch(()=>{}))</script>
 </body>
 </html>
