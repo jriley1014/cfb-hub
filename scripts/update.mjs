@@ -106,7 +106,9 @@ async function main() {
 
   // ---- Playoff games whose teams are not set yet (CFBD lists a game only once both teams are known).
   // ESPN's scoreboard already has them, with TBD teams, so they come from there, day by day, every 2 hours.
-  if ((mo === 12 || mo === 1) && (FULL || now - (state.cfpAt || 0) >= EVERY.games)) {
+  // Until the title game is on ESPN's schedule, look again every 15 minutes.
+  const titleKnown = (raw.cfp || []).some(g => /national championship/i.test(g.notes));
+  if ((mo === 12 || mo === 1) && (FULL || now - (state.cfpAt || 0) >= (titleKnown ? EVERY.games : 15 * 6e4))) {
     const start = Math.max(now, Date.UTC(season, 11, 14)), stop = Date.UTC(season + 1, 1, 1, 12), days = [];
     for (let t = start; t <= stop; t += DAY) days.push(ymdET(t));
     const found = [];
