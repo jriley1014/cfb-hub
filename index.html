@@ -751,6 +751,10 @@ function renderScores(){
  $("scT").textContent=wkName(weekSel);
  const set=new Set(confTeams(conf));
  const gs=pool.filter(g=>g.wk===weekSel).sort((a,b)=>(kick(a)-kick(b))||(scope==="conf"?((set.has(b.h)&&set.has(b.a))-(set.has(a.h)&&set.has(a.a))):0)||(bestRk(a)-bestRk(b)));
+ // A finished week reads like a recap: Top 25 games first (best rank on top), then Power 4 and independents, then the Group of 6, each by kickoff.
+ if(gs.length&&gs.every(g=>g.done)){const P4s=new Set(["ACC","Big 12","Big Ten","SEC","FBS Independents"]),big=t=>t==="Notre Dame"||(TEAMS[t]&&P4s.has(TEAMS[t].c));
+  const tier=g=>bestRk(g)<99?0:(big(g.h)||big(g.a))?1:2;
+  gs.sort((a,b)=>(tier(a)-tier(b))||(tier(a)===0?bestRk(a)-bestRk(b):0)||(kick(a)-kick(b)))}
  const half=(t,sc,res,cls,rk)=>{const u=hd(t),bg=u?tileOf(t):colOf(t),ink=inkOn(bg)==="#111"?"#3a3a3a":"rgba(255,255,255,.85)";
   return `<div class="sh ${cls} ${res}" style="background:${esc(bg)}">${u?`<img src="${u}" alt="${esc(t)} logo" loading="lazy">`:`<span class="ab" style="color:${ink}">${esc(abbr(t))}</span>`}${sc==null?"":`<span class="n">${sc}</span>`}${rk?`<span class="rkc">#${rk}</span>`:""}</div>`};
  $("games").className="strips";
@@ -1137,6 +1141,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=a59770487a').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=98aef4becd').catch(()=>{}))</script>
 </body>
 </html>
