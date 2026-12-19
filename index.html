@@ -149,14 +149,15 @@ tr.cut td{border-bottom:2px solid var(--gold)}
 .sh.a img{left:-18px}.sh.h img{right:-18px}
 .sh .ab{position:absolute;top:50%;transform:translateY(-50%);font:800 30px "Barlow Condensed",sans-serif}
 .sh.a .ab{left:12px}.sh.h .ab{right:12px}
-.sh .n{position:relative;z-index:1;font:800 52px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.35)}
-.sh::after{content:"";position:absolute;inset:0;pointer-events:none}
+.sh .n{position:relative;z-index:2;font:800 52px/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.sh::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
 .sh.a::after{background:linear-gradient(90deg,transparent 45%,rgba(0,0,0,.28))}
 .sh.h::after{background:linear-gradient(270deg,transparent 45%,rgba(0,0,0,.28))}
 .sh.l .n{opacity:.45}
 /* With a Final or live label on top, the scores center in the space below it. */
 .sb:has(.fin) .sh .n{margin-top:8px}
-.sh.l img{opacity:.5}
+/* The loser fades by laying its own color over the logo at half strength. Fading the image itself left a darker square in some browsers. */
+.sh.l::before{content:"";position:absolute;inset:0;background:inherit;opacity:.5;z-index:1;pointer-events:none}
 .sb .mid{grid-column:1/-1;grid-row:1;align-self:center;justify-self:center;z-index:2;text-align:center;color:#fff;font:700 15px/1.2 Barlow,sans-serif;text-shadow:0 1px 4px rgba(0,0,0,.6);background:rgba(0,0,0,.35);padding:5px 10px;border-radius:8px}
 @keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
 @keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
@@ -1141,6 +1142,6 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
 })();
 }
 </script>
-<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=98aef4becd').catch(()=>{}))</script>
+<script>if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=b141e9376f').catch(()=>{}))</script>
 </body>
 </html>
