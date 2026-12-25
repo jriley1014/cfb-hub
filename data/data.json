@@ -1,5 +1,5 @@
 {
-"asOf":"2026-12-24T23:52:53.020Z",
+"asOf":"2026-12-25T00:03:15.907Z",
 "season":2026,
 "teams":[
 ["Boston College","BC","Eagles","ACC","#8c2232","#dbcca6","https://cdn.collegefootballdata.com/logos/500/103.png"],
@@ -1063,7 +1063,7 @@
 ["401915245","2026","1","postseason","Wed 12/23 7:30 PM","Oregon State","Pac-12","35","Stanford","ACC","50","TRUE","FALSE","TRUE","San Diego County Credit Union Poinsettia Bowl","",""],
 ["401874414","2026","1","postseason","Wed 12/23 9:00 PM","New Mexico","Mountain West","34","Liberty","Conference USA","20","TRUE","FALSE","TRUE","Frisco Bowl","",""],
 ["401874415","2026","1","postseason","Thu 12/24 2:30 PM","Tulane","American Athletic","26","Wyoming","Mountain West","34","TRUE","FALSE","TRUE","Isleta New Mexico Bowl","",""],
-["401874416","2026","1","postseason","Thu 12/24 7:00 PM","UNLV","Mountain West","","San Diego State","Pac-12","","TRUE","FALSE","FALSE","Sheraton Hawaiʻi Bowl","pre",""],
+["401874416","2026","1","postseason","Thu 12/24 7:00 PM","UNLV","Mountain West","0","San Diego State","Pac-12","0","TRUE","FALSE","FALSE","Sheraton Hawaiʻi Bowl","in","15:00 - 1st"],
 ["401874417","2026","1","postseason","Sat 12/26 12:00 PM","Northwestern","Big Ten","","Virginia","ACC","","TRUE","FALSE","FALSE","Bad Boy Mowers Pinstripe Bowl","",""],
 ["401874418","2026","1","postseason","Sat 12/26 2:00 PM","Pittsburgh","ACC","","James Madison","Sun Belt","","TRUE","FALSE","FALSE","Wasabi Fenway Bowl","",""],
 ["401874419","2026","1","postseason","Sat 12/26 3:30 PM","North Carolina","ACC","","Illinois","Big Ten","","TRUE","FALSE","FALSE","Duke's Mayo Bowl","",""],
