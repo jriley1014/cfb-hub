@@ -395,8 +395,66 @@ nav a svg{display:none}
 .ptr.spin i{animation:ptrs .7s linear infinite}
 @keyframes ptrs{to{transform:rotate(360deg)}}
 </style>
+<style id="splashCss">
+/* Launch screen: the logo beats while the scores load, then the screen folds up into the header band. */
+#splash{position:fixed;inset:0;z-index:9999;pointer-events:none;clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}
+#splash .sbg{position:absolute;inset:0;background:radial-gradient(70% 55% at 12% 92%,#7a4a22 0%,rgba(122,74,34,.35) 45%,transparent 75%),radial-gradient(60% 45% at 95% 4%,#4a2630 0%,rgba(74,38,48,.3) 50%,transparent 80%),#171413}
+#splash svg{position:absolute;left:50%;top:50%;width:min(140vw,140vh);height:min(140vw,140vh);transform:translate(-62%,-50%);opacity:.55}
+#splash svg ellipse{fill:none;stroke:#c98a3a;stroke-width:1.4}
+#splash .glow{position:absolute;left:50%;top:50%;width:min(80vw,520px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(214,140,60,.35),transparent);animation:sGlow 1.15s ease-in-out infinite}
+#splash img{position:absolute;left:50%;top:50%;width:min(52vw,280px);height:auto;transform-origin:50% 50%;transform:translate(-50%,-50%);animation:sBeat 1.15s ease-in-out infinite;will-change:transform}
+@keyframes sBeat{0%,100%{transform:translate(-50%,-50%) scale(1)}12%{transform:translate(-50%,-50%) scale(1.09)}24%{transform:translate(-50%,-50%) scale(.99)}36%{transform:translate(-50%,-50%) scale(1.055)}55%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes sGlow{0%,100%{opacity:.35}12%{opacity:1}36%{opacity:.8}60%{opacity:.35}}
+#splash.go{transition:clip-path .85s cubic-bezier(.75,0,.2,1),-webkit-clip-path .85s cubic-bezier(.75,0,.2,1)}
+#splash.go .sbg,#splash.go svg,#splash.go .glow{transition:opacity .45s ease .4s;opacity:0}
+#splash.go .glow{animation:none}
+#splash.go img{animation:none;transition:left .85s cubic-bezier(.75,0,.2,1),top .85s cubic-bezier(.75,0,.2,1),width .85s cubic-bezier(.75,0,.2,1),transform .85s cubic-bezier(.75,0,.2,1),opacity .3s ease .7s}
+html.nosplash #splash{display:none}
+/* Strips wait for the reveal before sliding in. */
+html.booting .sp,html.booting .sp *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#splash img,#splash .glow{animation:none}}
+</style>
+<script>(function(){var h=document.documentElement;try{if(sessionStorage.getItem("cfbSplash")){h.classList.add("nosplash");return}sessionStorage.setItem("cfbSplash","1")}catch(e){}h.classList.add("booting")})()</script>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sbg"></div><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"><ellipse cx="38" cy="50" rx="20" ry="40"/><ellipse cx="38" cy="50" rx="24" ry="44" opacity=".8"/><ellipse cx="38" cy="50" rx="28" ry="48" opacity=".6"/><ellipse cx="38" cy="50" rx="33" ry="52" opacity=".4"/></svg><div class="glow"></div><img alt="" src="data:image/webp;base64,UklGRjoFAABXRUJQVlA4WAoAAAAQAAAAFwEAUgAAQUxQSLQEAAAB/8KgbRtBl3rPn/SDiIh8WA6OpQXtFg7t/IKDg3UNZxE019hncQoK+/+nbRylt7DdJeU2x8wXTgpH5XVlbgN+/6+jN9t/WdZ4+/3/iuj/BKh/Gi0tvWl+ORrenGyttN8+qfnZ33m5xmVAeXvSqVJkvLJzzi8Vnbh5kaKwiOek4BjOuTw8LnAZLGD2RHwGgz1xXBAWhmM4Fkhl1q8g+7jdFcFDlWHFmTsTwnyPMz/KsGIW4YwTVswuo0QMlqvvjwI9r3qFmGCVw9HNyd5G7/lM4joI9B7vvrKd8Ierz7MJmdtGIjfK1vRD93Feu+ejILFXD2zq7nZFo9wqEv7WrgC80mUXBlyyLKClQzEwpG0BdBswZs+2QJSBUW0LMxRNGNa2QPAyMG7Gsk5jmw8MbFmIKwcjW9YoJvwRGA/+qFj5Y2A5juAPwhiOdLn6ZeVNraDYe/iqtXZjggmld5/oq4pZvPlHLz91NpICPT9y1HzrNnGs+QRRJa6Q2fdJgI6HD1SslctUEaJHZMy8rZ2nwyzH3ksTj6imA2u3ooEiTZEy0YIWrBvomTg9PKKagYp0TP67pU6m6F+mRYnogYFuqZoasFtuNOsin9rSYOZPwtIUAdoNMUuZyGnxnuprhHsgHnKy02RJC1BzxOdUNYsoET3SoAvNWkRjNtrjvFf2KzIJ56qzqDgnAjh4vgPKFQ++58oiTnzMVBUXiKpEE/Uj0KuoK0RfzKY3HXpfV/prq8sQ9Posa9yH4/Xt/aObQNeNSFtEMzZRokr8top8SMS/m9ZV9BuaoVUUjfaQYwTt4e+kdY6VaMMqSoa62Hyp4s0RfbGKvJkuljh2ou9WUTATgNFqPgGnVlE21t13cQxpzqwibzRgN9oZDayiaDjgKsoe0YxN+MYD8uHWidZsokR05PneZAW+83znlX1hT4qTMwuPXr3rfPm6eTDSAw9CdYlgNta8SPSYNXyqAebCvKaqWUSZaE4H5qd0CFOgurGmJT24QTcKwY4IHR3eb659d6sr3O/0um1GQ1pNdOGa9Y5ZikQ1TZgOLkSXChrUkVjdCkQPdLmi2w7hk4Esg7QomWGfbhSC6UCF1PCIarpc0iHMOh1oYAtLukCrqgbIxtdFipSN8EAv1gGYi8dDwnUrEc3q4aDhSaicFsCXSPmLIPG6FYke6FCFluuh+Fc9frjXelSafL16EJhRtxLRZjwT3vwTvH3/qb+yF2jbDsfB4K4WhjWLOR9F6F3bUD4l/Ah8LWI/hZTgyHIuAzCzYUZmyaXDabSfzt31QJjZLMrCJqNxxV07J4ZRhsmnA8d53x1fy4DZIMo02VRQ8b7YFzkWgygbexoTTznnnDHGyjyFFOhz/N/Oj527HnDAAoCT9F0ZKG++50w5f7yPYwyYr8+FxQknJatMVDDdmKk/7wMQORcR53CcjI76bbN4hqsy/c872D/eP8b5XRkkYF+FtaZD1rW3D+AYyXilwpulZKwDX+k8vYPzOwNmvXIqqlmKRtotqgR+ON45vhaRgTb7MypGs+TMctud50QvtgZ8h8kun6uYzTKXvIvd1fqzqjKorJNsN2bV7/97/tKTN63lXqf++vHcZD6j/rkZVlA4IGAAAADQCACdASoYAVMAPjEYjESiIaEQJAAgAwS0t3C7AI2gCe16KuEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttFwgyCGqpNdtouEGQQ1VJrttEIAP7/2wo/0Hxcuw8gAAAAAAA="></div>
+<script>
+(function(){
+ var el=document.getElementById("splash"),h=document.documentElement,t0=Date.now(),done=false;
+ function fin(){h.classList.remove("booting");if(el&&el.parentNode) el.parentNode.removeChild(el)}
+ if(h.classList.contains("nosplash")){window.__splash=function(){};el.parentNode.removeChild(el);return}
+ function go(){
+  if(done) return;done=true;
+  var hd=document.querySelector("header.field");if(!hd){fin();return}
+  var r=hd.getBoundingClientRect(),W=innerWidth,H=innerHeight,img=el.querySelector("img");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.style.transition="opacity .3s";el.style.opacity=0;setTimeout(fin,320);return}
+  // Where the CFB in the header sits: in the phone header art it is part of the picture; on wider screens it lands on the wordmark.
+  var tx,ty,tw,cs=getComputedStyle(hd),bi=cs.backgroundImage||"";
+  if(/hdr-m/.test(bi)){
+   var sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone,s,ox,oy;
+   if(sa){s=r.width/1170;ox=0;oy=r.height-270*s}else{s=Math.max(r.width/1170,r.height/270);ox=0;oy=(r.height-270*s)/2}
+   tx=r.left+ox+200.5*s;ty=r.top+oy+132.5*s;tw=128*s*280/271;
+  }else{
+   var w=document.querySelector(".hubword"),wr=w&&w.getBoundingClientRect();
+   if(wr&&wr.width>2){tw=wr.height*280/83*1.15;tx=wr.left+tw/2.3;ty=wr.top+wr.height/2}else{tx=r.left+80;ty=r.top+r.height/2;tw=90}
+  }
+  // Freeze the beat where it is, then glide.
+  var m=getComputedStyle(img).transform;img.style.animation="none";img.style.transform=m;
+  void el.offsetWidth;
+  el.classList.add("go");
+  requestAnimationFrame(function(){
+   var b=Math.max(0,H-r.bottom);
+   el.style.clipPath=el.style.webkitClipPath="inset(0 0 "+b+"px 0)";
+   img.style.left=tx+"px";img.style.top=ty+"px";img.style.width=tw+"px";img.style.transform="translate(-50%,-50%)";img.style.opacity=0;
+  });
+  setTimeout(fin,950);
+ }
+ // Wait for the first scores (at least one beat), but never more than 8 seconds.
+ window.__splash=function(){var w=Math.max(0,1250-(Date.now()-t0));setTimeout(go,w)};
+ setTimeout(go,8000);
+})();
+</script>
+
 <header class="band field">
  <div class="wrap">
   <div class="top">
@@ -1095,7 +1153,7 @@ if(!GH) fetch("snapshot.json").then(r=>r.json()).then(s=>{SNAP=s;if(!GAMES.lengt
    addEventListener("touchmove",e=>{if(y0==null) return;dy=Math.max(0,e.touches[0].clientY-y0);ind.style.transform=`translateY(${Math.min(dy,120)*.5}px)`;ind.style.opacity=Math.min(dy/80,1);ind.classList.toggle("go",dy>80)},{passive:true});
    addEventListener("touchend",()=>{if(y0==null) return;y0=null;if(dy>80){ind.classList.add("spin");location.reload()}else{ind.style.transform="";ind.style.opacity=0}},{passive:true});
   }
-  pull();setInterval(()=>{if(!document.hidden) pull()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden) pull()});
+  pull().finally(()=>window.__splash&&window.__splash());setInterval(()=>{if(!document.hidden) pull()},60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden) pull()});
   return;
  }
  if(!mcp) return;
