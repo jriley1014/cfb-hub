@@ -1,5 +1,5 @@
 {
-"asOf":"2026-12-30T21:08:58.121Z",
+"asOf":"2026-12-30T21:11:01.673Z",
 "season":2026,
 "teams":[
 ["Boston College","BC","Eagles","ACC","#8c2232","#dbcca6","https://cdn.collegefootballdata.com/logos/500/103.png"],
@@ -1075,7 +1075,7 @@
 ["401874425","2026","1","postseason","Tue 12/29 5:30 PM","Clemson","ACC","21","Oklahoma State","Big 12","44","TRUE","FALSE","TRUE","Pop-Tarts Bowl","",""],
 ["401874426","2026","1","postseason","Tue 12/29 9:00 PM","Oregon","Big Ten","38","Houston","Big 12","16","TRUE","FALSE","TRUE","Valero Alamo Bowl","",""],
 ["401874427","2026","1","postseason","Wed 12/30 11:30 AM","Auburn","SEC","61","Louisville","ACC","17","TRUE","FALSE","TRUE","TaxSlayer Gator Bowl","",""],
-["401874428","2026","1","postseason","Wed 12/30 3:00 PM","Kentucky","SEC","10","Penn State","Big Ten","14","TRUE","FALSE","FALSE","Liberty Mutual Music City Bowl","in","5:04 - 2nd"],
+["401874428","2026","1","postseason","Wed 12/30 3:00 PM","Kentucky","SEC","17","Penn State","Big Ten","14","TRUE","FALSE","FALSE","Liberty Mutual Music City Bowl","in","4:58 - 2nd"],
 ["401874299","2026","1","postseason","Wed 12/30 7:30 PM","Utah","Big 12","","Miami","ACC","","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl","pre",""],
 ["401874429","2026","1","postseason","Thu 12/31 12:00 PM","Nebraska","Big Ten","","Florida","SEC","","TRUE","FALSE","FALSE","ReliaQuest Bowl","",""],
 ["401874396","2026","1","postseason","Thu 12/31 2:00 PM","UCLA","Big Ten","","SMU","ACC","","TRUE","FALSE","FALSE","Old El Paso Sun Bowl","",""],
@@ -4585,19 +4585,19 @@
 ["401874424","2026-12-29 19:00","Protective Stadium","FALSE","50","Clear","0","6"],
 ["401874425","2026-12-29 22:30","Camping World Stadium","FALSE","61","Clear","0","9"],
 ["401874426","2026-12-30 02:00","Alamodome","TRUE","","Indoors","",""],
-["401874427","2026-12-30 16:30","EverBank Stadium","FALSE","48","Cloudy","0","6"],
-["401874428","2026-12-30 20:00","Nissan Stadium","FALSE","42","Clear","0","3"],
+["401874427","2026-12-30 16:30","EverBank Stadium","FALSE","47","Partly cloudy","0","6"],
+["401874428","2026-12-30 20:00","Nissan Stadium","FALSE","44","Clear","0","3"],
 ["401874299","2026-12-31 00:30","State Farm Stadium","TRUE","","Indoors","",""],
-["401874429","2026-12-31 17:00","Raymond James Stadium","FALSE","58","Clear","0","10"],
+["401874429","2026-12-31 17:00","Raymond James Stadium","FALSE","58","Clear","0","11"],
 ["401874396","2026-12-31 19:00","Sun Bowl","FALSE","61","Cloudy","0","3"],
 ["401874430","2026-12-31 20:45","Allegiant Stadium","TRUE","","Indoors","",""],
 ["401874431","2027-01-01 00:30","NRG Stadium","TRUE","","Indoors","",""],
 ["401874320","2027-01-01 17:00","AT&T Stadium","TRUE","","Indoors","",""],
 ["401874342","2027-01-01 21:00","Mercedes-Benz Stadium","TRUE","","Indoors","",""],
-["401874321","2027-01-02 01:00","Rose Bowl","FALSE","54","Drizzle","98","4"],
-["401874432","2027-01-02 17:00","Camping World Stadium","FALSE","66","Clear","0","3"],
-["401874433","2027-01-02 20:30","Gerald J. Ford Stadium","FALSE","71","Cloudy","3","14"],
-["401923399","2027-01-02 21:30","Arizona Stadium","FALSE","55","Drizzle","76","21"],
-["401874395","2027-01-03 00:30","Simmons Bank Liberty Stadium","FALSE","58","Cloudy","3","6"]
+["401874321","2027-01-02 01:00","Rose Bowl","FALSE","54","Showers","97","6"],
+["401874432","2027-01-02 17:00","Camping World Stadium","FALSE","64","Clear","0","4"],
+["401874433","2027-01-02 20:30","Gerald J. Ford Stadium","FALSE","72","Cloudy","3","14"],
+["401923399","2027-01-02 21:30","Arizona Stadium","FALSE","54","Drizzle","61","19"],
+["401874395","2027-01-03 00:30","Simmons Bank Liberty Stadium","FALSE","57","Cloudy","8","5"]
 ]
 }
