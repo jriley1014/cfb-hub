@@ -1,5 +1,5 @@
 {
-"asOf":"2026-12-31T03:08:04.629Z",
+"asOf":"2026-12-31T03:11:09.541Z",
 "season":2026,
 "teams":[
 ["Boston College","BC","Eagles","ACC","#8c2232","#dbcca6","https://cdn.collegefootballdata.com/logos/500/103.png"],
@@ -4588,16 +4588,16 @@
 ["401874427","2026-12-30 16:30","EverBank Stadium","FALSE","47","Partly cloudy","0","6"],
 ["401874428","2026-12-30 20:00","Nissan Stadium","FALSE","44","Clear","0","3"],
 ["401874299","2026-12-31 00:30","State Farm Stadium","TRUE","","Indoors","",""],
-["401874429","2026-12-31 17:00","Raymond James Stadium","FALSE","58","Clear","0","11"],
-["401874396","2026-12-31 19:00","Sun Bowl","FALSE","61","Cloudy","0","3"],
+["401874429","2026-12-31 17:00","Raymond James Stadium","FALSE","60","Clear","0","10"],
+["401874396","2026-12-31 19:00","Sun Bowl","FALSE","62","Cloudy","0","1"],
 ["401874430","2026-12-31 20:45","Allegiant Stadium","TRUE","","Indoors","",""],
 ["401874431","2027-01-01 00:30","NRG Stadium","TRUE","","Indoors","",""],
 ["401874320","2027-01-01 17:00","AT&T Stadium","TRUE","","Indoors","",""],
 ["401874342","2027-01-01 21:00","Mercedes-Benz Stadium","TRUE","","Indoors","",""],
-["401874321","2027-01-02 01:00","Rose Bowl","FALSE","54","Showers","97","6"],
-["401874432","2027-01-02 17:00","Camping World Stadium","FALSE","64","Clear","0","4"],
-["401874433","2027-01-02 20:30","Gerald J. Ford Stadium","FALSE","72","Cloudy","3","14"],
-["401923399","2027-01-02 21:30","Arizona Stadium","FALSE","54","Drizzle","61","19"],
-["401874395","2027-01-03 00:30","Simmons Bank Liberty Stadium","FALSE","57","Cloudy","8","5"]
+["401874321","2027-01-02 01:00","Rose Bowl","FALSE","54","Showers","100","6"],
+["401874432","2027-01-02 17:00","Camping World Stadium","FALSE","65","Clear","0","4"],
+["401874433","2027-01-02 20:30","Gerald J. Ford Stadium","FALSE","71","Cloudy","2","15"],
+["401923399","2027-01-02 21:30","Arizona Stadium","FALSE","55","Drizzle","73","21"],
+["401874395","2027-01-03 00:30","Simmons Bank Liberty Stadium","FALSE","57","Cloudy","12","5"]
 ]
 }
