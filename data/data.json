@@ -1,5 +1,5 @@
 {
-"asOf":"2026-12-31T20:24:00.566Z",
+"asOf":"2026-12-31T20:25:13.328Z",
 "season":2026,
 "teams":[
 ["Boston College","BC","Eagles","ACC","#8c2232","#dbcca6","https://cdn.collegefootballdata.com/logos/500/103.png"],
@@ -1077,8 +1077,8 @@
 ["401874427","2026","1","postseason","Wed 12/30 11:30 AM","Auburn","SEC","61","Louisville","ACC","17","TRUE","FALSE","TRUE","TaxSlayer Gator Bowl","",""],
 ["401874428","2026","1","postseason","Wed 12/30 3:00 PM","Kentucky","SEC","20","Penn State","Big Ten","27","TRUE","FALSE","TRUE","Liberty Mutual Music City Bowl","",""],
 ["401874299","2026","1","postseason","Wed 12/30 7:30 PM","Utah","Big 12","35","Miami","ACC","18","TRUE","FALSE","TRUE","College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl","",""],
-["401874429","2026","1","postseason","Thu 12/31 12:00 PM","Nebraska","Big Ten","22","Florida","SEC","18","TRUE","FALSE","FALSE","ReliaQuest Bowl","in","1:05 - 4th"],
-["401874396","2026","1","postseason","Thu 12/31 2:00 PM","UCLA","Big Ten","10","SMU","ACC","0","TRUE","FALSE","FALSE","Old El Paso Sun Bowl","in","2:44 - 2nd"],
+["401874429","2026","1","postseason","Thu 12/31 12:00 PM","Nebraska","Big Ten","22","Florida","SEC","18","TRUE","FALSE","FALSE","ReliaQuest Bowl","in","0:54 - 4th"],
+["401874396","2026","1","postseason","Thu 12/31 2:00 PM","UCLA","Big Ten","10","SMU","ACC","0","TRUE","FALSE","FALSE","Old El Paso Sun Bowl","in","2:22 - 2nd"],
 ["401874430","2026","1","postseason","Thu 12/31 3:45 PM","Ole Miss","SEC","","USC","Big Ten","","TRUE","FALSE","FALSE","Las Vegas Bowl Presented by AWM","pre",""],
 ["401874431","2026","1","postseason","Thu 12/31 7:30 PM","Missouri","SEC","","Baylor","Big 12","","TRUE","FALSE","FALSE","Kinder's Texas Bowl","pre",""],
 ["401874320","2026","1","postseason","Fri 1/1 12:00 PM","Notre Dame","FBS Independents","","Iowa","Big Ten","","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic","",""],
