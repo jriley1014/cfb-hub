@@ -1,5 +1,5 @@
 {
-"asOf":"2027-01-01T18:10:51.105Z",
+"asOf":"2027-01-01T18:11:53.510Z",
 "season":2026,
 "teams":[
 ["Boston College","BC","Eagles","ACC","#8c2232","#dbcca6","https://cdn.collegefootballdata.com/logos/500/103.png"],
@@ -1081,7 +1081,7 @@
 ["401874396","2026","1","postseason","Thu 12/31 2:00 PM","UCLA","Big Ten","30","SMU","ACC","0","TRUE","FALSE","TRUE","Old El Paso Sun Bowl","",""],
 ["401874430","2026","1","postseason","Thu 12/31 3:45 PM","Ole Miss","SEC","35","USC","Big Ten","24","TRUE","FALSE","TRUE","Las Vegas Bowl Presented by AWM","",""],
 ["401874431","2026","1","postseason","Thu 12/31 7:30 PM","Missouri","SEC","31","Baylor","Big 12","28","TRUE","FALSE","TRUE","Kinder's Texas Bowl","",""],
-["401874320","2026","1","postseason","Fri 1/1 12:00 PM","Notre Dame","FBS Independents","14","Iowa","Big Ten","3","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic","in","9:42 - 2nd"],
+["401874320","2026","1","postseason","Fri 1/1 12:00 PM","Notre Dame","FBS Independents","14","Iowa","Big Ten","6","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic","in","9:39 - 2nd"],
 ["401874342","2026","1","postseason","Fri 1/1 4:00 PM","Georgia","SEC","","BYU","Big 12","","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl","pre",""],
 ["401874321","2026","1","postseason","Fri 1/1 8:00 PM","Wake Forest","ACC","","Texas","SEC","","TRUE","FALSE","FALSE","College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential","pre",""],
 ["401874432","2026","1","postseason","Sat 1/2 12:00 PM","Wisconsin","Big Ten","","Oklahoma","SEC","","TRUE","FALSE","FALSE","Ethos Citrus Bowl","",""],
